@@ -1,136 +1,288 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gaming Talha Garena Shop</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
-header{background:#19191f;padding:20px;text-align:center;border-bottom:2px solid #ff5722}
-.logo{font-size:23px;font-weight:bold;color:#ff702b}
-.logo span{color:white}
-header p{color:#aaa;font-size:12px}
-.hero{text-align:center;padding:35px 18px;background:linear-gradient(140deg,#25100c,#111118,#30100b)}
-.hero h1{font-size:30px}
-.hero h1 span{color:#ff6535}
-.hero p{color:#ccc;line-height:1.6}
-.container{max-width:600px;margin:auto;padding:18px}
-.card{background:#1b1b22;border:1px solid #35353d;border-radius:14px;padding:18px;margin-bottom:17px}
-h2{font-size:19px;margin-top:0}
-label{display:block;margin:13px 0 7px;color:#ddd}
-input,select{width:100%;padding:14px;border-radius:9px;border:1px solid #444;background:#101015;color:white;font-size:15px}
-.packages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.package{background:#25252d;border:1px solid #444;padding:15px 5px;border-radius:10px;color:white;text-align:center;cursor:pointer}
-.package.active{border:2px solid #ff6236;background:#351c18}
-.package strong{display:block;color:#ff7545;font-size:18px;margin-bottom:5px}
-.payment{display:flex;gap:9px}
-.payment button{flex:1;padding:13px 4px;border-radius:9px;background:#292932;color:white;border:1px solid #555;font-weight:bold}
-.payment button.active{border:2px solid #ff6535;color:#ff8050}
-.submit{width:100%;padding:16px;background:linear-gradient(90deg,#ff4b24,#ff7936);border:0;border-radius:10px;color:white;font-weight:bold;font-size:17px;margin-top:20px}
-.note{font-size:12px;color:#aaa;line-height:1.6}
-#paymentInfo{display:none;background:#29201d;padding:14px;border-radius:9px;margin-top:13px}
-footer{text-align:center;padding:25px;color:#888;font-size:12px}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:linear-gradient(120deg,#240900,#a52a00)}
+h1{color:#ff7b24;margin:5px}
+h2{color:#ff873d}
+.container{max-width:650px;margin:20px auto;padding:16px}
+.card{background:#171717;border:1px solid #383838;border-radius:14px;padding:18px;margin-bottom:18px}
+input,select{width:100%;padding:13px;margin:8px 0;background:#252525;color:white;border:1px solid #555;border-radius:8px}
+button{background:#ff650d;color:white;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px 0}
+button:disabled{opacity:.5}
+.full{width:100%}
+.package{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.package button{background:#292929;border:1px solid #555}
+.package button.selected{background:#a83a08;border-color:#ff873d}
+.small{font-size:13px;color:#bbb}
+.hidden{display:none}
+.order{background:#242424;padding:13px;border-radius:9px;margin:12px 0}
+.order p{margin:7px 0;overflow-wrap:anywhere}
+.status{color:#ffb36e;font-weight:bold}
+a{color:#ff9a58}
+footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">GAMING TALHA <span>GARENA SHOP</span></div>
-<p>YOUR DIAMOND TOP-UP STORE</p>
+<h1>🔥 GAMING TALHA 🔥</h1>
+<p>Garena Free Fire Diamond Top-Up</p>
 </header>
 
-<section class="hero">
-<h1>Free Fire Diamonds<br><span>Top-Up Store</span></h1>
-<p>Choose your diamond package, enter your Player UID and submit your order.</p>
+<div class="container">
+
+<section class="card">
+<h2>💎 Diamond Top-Up Order</h2>
+<form id="orderForm">
+<input id="customer" placeholder="তোমার নাম" required>
+<input id="phone" placeholder="WhatsApp নম্বর" type="tel" required>
+<input id="uid" placeholder="Free Fire Player UID" required>
+
+<p><b>Diamond Package নির্বাচন করো</b></p>
+<div class="package" id="packages">
+<button type="button" data-package="25 Diamonds">25 Diamonds</button>
+<button type="button" data-package="50 Diamonds">50 Diamonds</button>
+<button type="button" data-package="115 Diamonds">115 Diamonds</button>
+<button type="button" data-package="240 Diamonds">240 Diamonds</button>
+<button type="button" data-package="610 Diamonds">610 Diamonds</button>
+<button type="button" data-package="1240 Diamonds">1240 Diamonds</button>
+</div>
+
+<input type="hidden" id="package" required>
+
+<p><b>Payment Method</b></p>
+<select id="payment" required>
+<option value="">পেমেন্ট পদ্ধতি নির্বাচন করো</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+</select>
+
+<input id="trx" placeholder="Transaction ID" required>
+<button class="full" id="submitOrder" type="submit">Submit Order</button>
+<p class="small">অর্ডার জমা দেওয়ার পর Admin যাচাই করে অর্ডার সম্পন্ন করবে।</p>
+</form>
+<p id="orderMessage"></p>
 </section>
 
-<div class="container">
-<div class="card">
-<h2>🎮 Player Information</h2>
-<label>Free Fire Player UID</label>
-<input id="uid" type="text" placeholder="Enter your Player UID">
-<label>Your Name</label>
-<input id="customer" type="text" placeholder="Enter your name">
-<label>Mobile Number</label>
-<input id="phone" type="tel" placeholder="Your contact number">
+<section class="card">
+<h2>🔐 Admin Login</h2>
+<div id="loginBox">
+<input id="adminEmail" type="email" placeholder="Admin Email">
+<input id="adminPassword" type="password" placeholder="Admin Password">
+<button class="full" id="loginButton">Admin Login</button>
+<p id="loginMessage"></p>
 </div>
 
-<div class="card">
-<h2>💎 Select Diamond Package</h2>
-<div class="packages">
-<button class="package" onclick="choose(this,'25 Diamonds')"><strong>25 💎</strong>Select</button>
-<button class="package" onclick="choose(this,'50 Diamonds')"><strong>50 💎</strong>Select</button>
-<button class="package" onclick="choose(this,'115 Diamonds')"><strong>115 💎</strong>Select</button>
-<button class="package" onclick="choose(this,'240 Diamonds')"><strong>240 💎</strong>Select</button>
-<button class="package" onclick="choose(this,'610 Diamonds')"><strong>610 💎</strong>Select</button>
-<button class="package" onclick="choose(this,'1240 Diamonds')"><strong>1240 💎</strong>Select</button>
+<div id="dashboard" class="hidden">
+<h2>Admin Dashboard</h2>
+<p id="adminWelcome" class="small"></p>
+<button id="refreshButton">Refresh Orders</button>
+<button id="logoutButton">Logout</button>
+<div id="ordersList"></div>
 </div>
-<p class="note">Prices will be added by the shop owner after supplier price confirmation.</p>
+</section>
+
 </div>
 
-<div class="card">
-<h2>💳 Payment Method</h2>
-<div class="payment">
-<button onclick="pay(this,'bKash')">bKash</button>
-<button onclick="pay(this,'Nagad')">Nagad</button>
-<button onclick="pay(this,'Rocket')">Rocket</button>
-</div>
-<div id="paymentInfo">
-<strong id="methodName"></strong>
-<p>Owner payment number will be configured here.</p>
-<label>Transaction ID</label>
-<input id="trx" placeholder="Enter Transaction ID">
-</div>
-</div>
-
-<div class="card">
-<h2>📦 Order Summary</h2>
-<p id="summary">Select a diamond package first.</p>
-<button class="submit" onclick="placeOrder()">SUBMIT ORDER</button>
-<p class="note">Orders remain pending until the shop owner independently verifies the payment. Never share your game password, OTP or payment PIN.</p>
-<p id="result"></p>
-</div>
-</div>
-
-<footer>
-Gaming Talha Garena Shop<br>
-Independent top-up shop. Not affiliated with Garena.<br>
-© 2026 All Rights Reserved
-</footer>
+<footer>Gaming Talha Garena Shop © 2026</footer>
 
 <script>
-let selectedPackage='';
-let selectedPayment='';
+const SUPABASE_URL = "https://kkxigqfyjgpckzkmhxho.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Qvn65huh1zd3CwDXAtypPA_B43D6Yrq";
 
-function choose(btn,name){
-document.querySelectorAll('.package').forEach(x=>x.classList.remove('active'));
-btn.classList.add('active');
-selectedPackage=name;
-document.getElementById('summary').innerText=name;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let selectedPackage = "";
+
+document.querySelectorAll("#packages button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("#packages button").forEach(b => b.classList.remove("selected"));
+    button.classList.add("selected");
+    selectedPackage = button.dataset.package;
+    document.getElementById("package").value = selectedPackage;
+  });
+});
+
+document.getElementById("orderForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const submitButton = document.getElementById("submitOrder");
+  const message = document.getElementById("orderMessage");
+
+  if (!selectedPackage) {
+    message.textContent = "একটি Diamond Package নির্বাচন করো।";
+    return;
+  }
+
+  submitButton.disabled = true;
+  message.textContent = "অর্ডার জমা হচ্ছে...";
+
+  const order = {
+    customer_name: document.getElementById("customer").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    game_uid: document.getElementById("uid").value.trim(),
+    package_name: selectedPackage,
+    payment_method: document.getElementById("payment").value,
+    transaction_id: document.getElementById("trx").value.trim(),
+    status: "Pending"
+  };
+
+  const { error } = await db.from("orders").insert(order);
+
+  submitButton.disabled = false;
+
+  if (error) {
+    message.textContent = "অর্ডার জমা হয়নি: " + error.message;
+  } else {
+    message.textContent = "✅ অর্ডার সফলভাবে জমা হয়েছে!";
+    document.getElementById("orderForm").reset();
+    document.querySelectorAll("#packages button").forEach(b => b.classList.remove("selected"));
+    selectedPackage = "";
+  }
+});
+
+async function checkAdmin() {
+  const { data } = await db.auth.getSession();
+  if (data.session) {
+    showDashboard(data.session.user);
+  } else {
+    showLogin();
+  }
 }
 
-function pay(btn,name){
-document.querySelectorAll('.payment button').forEach(x=>x.classList.remove('active'));
-btn.classList.add('active');
-selectedPayment=name;
-document.getElementById('paymentInfo').style.display='block';
-document.getElementById('methodName').innerText=name+' Payment';
+function showLogin() {
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
 }
 
-function placeOrder(){
-let uid=document.getElementById('uid').value.trim();
-let customer=document.getElementById('customer').value.trim();
-let phone=document.getElementById('phone').value.trim();
-let trx=document.getElementById('trx').value.trim();
+function showDashboard(user) {
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("adminWelcome").textContent = "Logged in: " + user.email;
+  loadOrders();
+}
 
-if(!uid||!customer||!phone||!selectedPackage||!selectedPayment||!trx){
-alert('Please complete all fields and select your package and payment method.');
-return;
+document.getElementById("loginButton").addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "লগইন হচ্ছে...";
+
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    message.textContent = "Login failed: " + error.message;
+  } else {
+    showDashboard(data.user);
+  }
+});
+
+async function loadOrders() {
+  const list = document.getElementById("ordersList");
+  list.innerHTML = "অর্ডার লোড হচ্ছে...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "অর্ডার লোড হয়নি: " + error.message;
+    return;
+  }
+
+  if (!data.length) {
+    list.textContent = "এখনো কোনো অর্ডার আসেনি।";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(order => {
+    const item = document.createElement("div");
+    item.className = "order";
+
+    const details = document.createElement("div");
+    details.innerHTML = `
+      <p><b>Customer:</b> ${safe(order.customer_name)}</p>
+      <p><b>Phone:</b> ${safe(order.phone)}</p>
+      <p><b>UID:</b> ${safe(order.game_uid)}</p>
+      <p><b>Package:</b> ${safe(order.package_name)}</p>
+      <p><b>Payment:</b> ${safe(order.payment_method)}</p>
+      <p><b>Transaction ID:</b> ${safe(order.transaction_id)}</p>
+      <p class="status">Status: ${safe(order.status)}</p>
+    `;
+
+    const status = document.createElement("select");
+    ["Pending","Processing","Completed","Cancelled"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      if (order.status === value) option.selected = true;
+      status.appendChild(option);
+    });
+
+    const update = document.createElement("button");
+    update.textContent = "Update Status";
+    update.onclick = async () => {
+      update.disabled = true;
+      const { error } = await db.from("orders")
+        .update({ status: status.value })
+        .eq("id", order.id);
+      update.disabled = false;
+      if (error) alert("Update failed: " + error.message);
+      else loadOrders();
+    };
+
+    const whatsapp = document.createElement("button");
+    whatsapp.textContent = "Send WhatsApp";
+    whatsapp.onclick = () => {
+      const number = order.phone.replace(/\D/g, "");
+      if (!number) {
+        alert("Customer-এর সঠিক WhatsApp নম্বর নেই।");
+        return;
+      }
+      const message = `আসসালামু আলাইকুম ${order.customer_name}। আপনার Gaming Talha Shop অর্ডার:\nPackage: ${order.package_name}\nUID: ${order.game_uid}\nStatus: ${status.value}\nধন্যবাদ।`;
+      window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
+    };
+
+    item.appendChild(details);
+    item.appendChild(status);
+    item.appendChild(update);
+    item.appendChild(whatsapp);
+    list.appendChild(item);
+  });
 }
-document.getElementById('result').innerText=
-'Details entered successfully. This demo does not submit or save orders. A secure order system must be connected before accepting customers.';
+
+function safe(value) {
+  const div = document.createElement("div");
+  div.textContent = value ?? "";
+  return div.innerHTML;
 }
+
+document.getElementById("refreshButton").addEventListener("click", loadOrders);
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showLogin();
+});
+
+db.auth.onAuthStateChange((_event, session) => {
+  if (session) showDashboard(session.user);
+  else showLogin();
+});
+
+checkAdmin();
 </script>
 </body>
 </html>
