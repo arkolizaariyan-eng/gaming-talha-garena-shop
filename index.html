@@ -283,6 +283,84 @@ db.auth.onAuthStateChange((_event, session) => {
 });
 
 checkAdmin();
+
+const packageCatalog = [
+  {
+    category: "💎 Diamond",
+    items: [
+      ["25 Diamonds", 20],
+      ["50 Diamonds", 35],
+      ["100 Diamonds", 70],
+      ["115 Diamonds", 76],
+      ["240 Diamonds", 152],
+      ["355 Diamonds", 230],
+      ["480 Diamonds", 305],
+      ["505 Diamonds", 325],
+      ["610 Diamonds", 380],
+      ["850 Diamonds", 540],
+      ["1090 Diamonds", 690],
+      ["1240 Diamonds", 780],
+      ["2530 Diamonds", 1550],
+      ["4010 Diamonds", 2450],
+      ["5060 Diamonds", 3120],
+      ["10120 Diamonds", 6255]
+    ]
+  },
+  {
+    category: "📅 Weekly",
+    items: [
+      ["1x Weekly", 155],
+      ["2x Weekly", 310],
+      ["3x Weekly", 460],
+      ["4x Weekly", 620],
+      ["5x Weekly", 770]
+    ]
+  },
+  {
+    category: "🗓️ Monthly",
+    items: [
+      ["1x Monthly", 772],
+      ["2x Monthly", 1520],
+      ["3x Monthly", 2280],
+      ["Weekly + Monthly", 915]
+    ]
+  },
+  {
+    category: "🚀 Level Up",
+    items: [
+      ["Level 6", 35],
+      ["Level 10", 68],
+      ["Level 15", 71],
+      ["Level 20", 72],
+      ["Level 25", 72],
+      ["Level 30", 100],
+      ["Full Level Up", 380]
+    ]
+  }
+];
+
+const packageContainer = document.getElementById("packages");
+
+packageContainer.innerHTML = packageCatalog.map(group =>
+  `<h3 style="grid-column:1/-1">${group.category}</h3>` +
+  group.items.map(item =>
+    `<button type="button" data-package="${item[0]}">${item[0]} — ৳${item[1]}</button>`
+  ).join("")
+).join("");
+
+packageContainer.addEventListener("click", event => {
+  const button = event.target.closest("button[data-package]");
+  if (!button) return;
+
+  packageContainer.querySelectorAll("button").forEach(b =>
+    b.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+  selectedPackage = button.dataset.package;
+  document.getElementById("package").value = selectedPackage;
+});
+
 </script>
 </body>
 </html>
