@@ -238,7 +238,7 @@ async function loadOrders() {
       else loadOrders();
     };
 
-    const whatsapp = document.createElement("button");
+    
     whatsapp.textContent = "Send WhatsApp";
     whatsapp.onclick = () => {
       const number = order.phone.replace(/\D/g, "");
@@ -250,10 +250,9 @@ async function loadOrders() {
       window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
     };
 
-    item.appendChild(details);
+    
     item.appendChild(status);
     item.appendChild(update);
-    item.appendChild(whatsapp);
     list.appendChild(item);
   });
 }
