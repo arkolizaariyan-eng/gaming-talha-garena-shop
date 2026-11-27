@@ -54,8 +54,33 @@ footer{text-align:center;color:#888;padding:20px}
 <option value="bKash">bKash</option>
 <option value="Nagad">Nagad</option>
 <option value="Rocket">Rocket</option>
-</select>
+// Payment number display
+const paymentSelect = document.getElementById("payment");
+const paymentDetails = document.getElementById("paymentDetails");
 
+paymentSelect.addEventListener("change", () => {
+  if (!paymentSelect.value) {
+    paymentDetails.innerHTML = "";
+    return;
+  }
+
+  paymentDetails.innerHTML = `
+    <p><b>${paymentSelect.value} Personal (Send Money)</b></p>
+    <p>পেমেন্ট নম্বর: <b>01322115627</b></p>
+    <button type="button" id="copyPaymentNumber">নম্বর কপি করুন</button>
+    <p>এই নম্বরে Send Money করে Transaction ID নিচের ঘরে লিখুন।</p>
+  `;
+
+  document.getElementById("copyPaymentNumber").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("01322115627");
+      alert("পেমেন্ট নম্বর কপি হয়েছে!");
+    } catch (error) {
+      alert("নম্বরটি কপি করুন: 01322115627");
+    }
+  });
+});
+<div id="paymentDetails" class="small"></div>
 <input id="trx" placeholder="Transaction ID" required>
 <button class="full" id="submitOrder" type="submit">Submit Order</button>
 
