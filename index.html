@@ -239,8 +239,7 @@ async function loadOrders() {
     };
 
     
-    whatsapp.textContent = "Send WhatsApp";
-    whatsapp.onclick = () => {
+  
       const number = order.phone.replace(/\D/g, "");
       if (!number) {
         alert("Customer-এর সঠিক WhatsApp নম্বর নেই।");
@@ -250,7 +249,7 @@ async function loadOrders() {
       window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
     };
 
-    
+    item.appendChild(details);
     item.appendChild(status);
     item.appendChild(update);
     list.appendChild(item);
