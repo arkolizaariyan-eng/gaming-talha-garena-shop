@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Talha Garena Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{background:#19191f;padding:20px;text-align:center;border-bottom:2px solid #ff5722}
+.logo{font-size:23px;font-weight:bold;color:#ff702b}
+.logo span{color:white}
+header p{color:#aaa;font-size:12px}
+.hero{text-align:center;padding:35px 18px;background:linear-gradient(140deg,#25100c,#111118,#30100b)}
+.hero h1{font-size:30px}
+.hero h1 span{color:#ff6535}
+.hero p{color:#ccc;line-height:1.6}
+.container{max-width:600px;margin:auto;padding:18px}
+.card{background:#1b1b22;border:1px solid #35353d;border-radius:14px;padding:18px;margin-bottom:17px}
+h2{font-size:19px;margin-top:0}
+label{display:block;margin:13px 0 7px;color:#ddd}
+input,select{width:100%;padding:14px;border-radius:9px;border:1px solid #444;background:#101015;color:white;font-size:15px}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.package{background:#25252d;border:1px solid #444;padding:15px 5px;border-radius:10px;color:white;text-align:center;cursor:pointer}
+.package.active{border:2px solid #ff6236;background:#351c18}
+.package strong{display:block;color:#ff7545;font-size:18px;margin-bottom:5px}
+.payment{display:flex;gap:9px}
+.payment button{flex:1;padding:13px 4px;border-radius:9px;background:#292932;color:white;border:1px solid #555;font-weight:bold}
+.payment button.active{border:2px solid #ff6535;color:#ff8050}
+.submit{width:100%;padding:16px;background:linear-gradient(90deg,#ff4b24,#ff7936);border:0;border-radius:10px;color:white;font-weight:bold;font-size:17px;margin-top:20px}
+.note{font-size:12px;color:#aaa;line-height:1.6}
+#paymentInfo{display:none;background:#29201d;padding:14px;border-radius:9px;margin-top:13px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GAMING TALHA <span>GARENA SHOP</span></div>
+<p>YOUR DIAMOND TOP-UP STORE</p>
+</header>
+
+<section class="hero">
+<h1>Free Fire Diamonds<br><span>Top-Up Store</span></h1>
+<p>Choose your diamond package, enter your Player UID and submit your order.</p>
+</section>
+
+<div class="container">
+<div class="card">
+<h2>🎮 Player Information</h2>
+<label>Free Fire Player UID</label>
+<input id="uid" type="text" placeholder="Enter your Player UID">
+<label>Your Name</label>
+<input id="customer" type="text" placeholder="Enter your name">
+<label>Mobile Number</label>
+<input id="phone" type="tel" placeholder="Your contact number">
+</div>
+
+<div class="card">
+<h2>💎 Select Diamond Package</h2>
+<div class="packages">
+<button class="package" onclick="choose(this,'25 Diamonds')"><strong>25 💎</strong>Select</button>
+<button class="package" onclick="choose(this,'50 Diamonds')"><strong>50 💎</strong>Select</button>
+<button class="package" onclick="choose(this,'115 Diamonds')"><strong>115 💎</strong>Select</button>
+<button class="package" onclick="choose(this,'240 Diamonds')"><strong>240 💎</strong>Select</button>
+<button class="package" onclick="choose(this,'610 Diamonds')"><strong>610 💎</strong>Select</button>
+<button class="package" onclick="choose(this,'1240 Diamonds')"><strong>1240 💎</strong>Select</button>
+</div>
+<p class="note">Prices will be added by the shop owner after supplier price confirmation.</p>
+</div>
+
+<div class="card">
+<h2>💳 Payment Method</h2>
+<div class="payment">
+<button onclick="pay(this,'bKash')">bKash</button>
+<button onclick="pay(this,'Nagad')">Nagad</button>
+<button onclick="pay(this,'Rocket')">Rocket</button>
+</div>
+<div id="paymentInfo">
+<strong id="methodName"></strong>
+<p>Owner payment number will be configured here.</p>
+<label>Transaction ID</label>
+<input id="trx" placeholder="Enter Transaction ID">
+</div>
+</div>
+
+<div class="card">
+<h2>📦 Order Summary</h2>
+<p id="summary">Select a diamond package first.</p>
+<button class="submit" onclick="placeOrder()">SUBMIT ORDER</button>
+<p class="note">Orders remain pending until the shop owner independently verifies the payment. Never share your game password, OTP or payment PIN.</p>
+<p id="result"></p>
+</div>
+</div>
+
+<footer>
+Gaming Talha Garena Shop<br>
+Independent top-up shop. Not affiliated with Garena.<br>
+© 2026 All Rights Reserved
+</footer>
+
+<script>
+let selectedPackage='';
+let selectedPayment='';
+
+function choose(btn,name){
+document.querySelectorAll('.package').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+selectedPackage=name;
+document.getElementById('summary').innerText=name;
+}
+
+function pay(btn,name){
+document.querySelectorAll('.payment button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+selectedPayment=name;
+document.getElementById('paymentInfo').style.display='block';
+document.getElementById('methodName').innerText=name+' Payment';
+}
+
+function placeOrder(){
+let uid=document.getElementById('uid').value.trim();
+let customer=document.getElementById('customer').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let trx=document.getElementById('trx').value.trim();
+
+if(!uid||!customer||!phone||!selectedPackage||!selectedPayment||!trx){
+alert('Please complete all fields and select your package and payment method.');
+return;
+}
+document.getElementById('result').innerText=
+'Details entered successfully. This demo does not submit or save orders. A secure order system must be connected before accepting customers.';
+}
+</script>
+</body>
+</html>
