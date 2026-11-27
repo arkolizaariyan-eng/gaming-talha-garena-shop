@@ -210,8 +210,6 @@ async function loadOrders() {
 
     const details = document.createElement("div");
     details.innerHTML = `
-      <p><b>Customer:</b> ${safe(order.customer_name)}</p>
-      <p><b>Phone:</b> ${safe(order.phone)}</p>
       <p><b>UID:</b> ${safe(order.game_uid)}</p>
       <p><b>Package:</b> ${safe(order.package_name)}</p>
       <p><b>Payment:</b> ${safe(order.payment_method)}</p>
