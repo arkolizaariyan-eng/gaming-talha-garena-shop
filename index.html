@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gaming Talha Garena Shop</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
@@ -29,6 +30,7 @@ button:disabled{opacity:.5}
 footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -40,7 +42,9 @@ footer{text-align:center;color:#888;padding:20px}
 
 <section class="card">
 <h2>💎 Diamond Top-Up Order</h2>
+
 <form id="orderForm">
+
 <input id="uid" placeholder="Free Fire Player UID" required>
 
 <p><b>Package নির্বাচন করো</b></p>
@@ -50,48 +54,22 @@ footer{text-align:center;color:#888;padding:20px}
 
 <p><b>Payment Method</b></p>
 <select id="payment" required>
-<select id="payment" required>
 <option value="">পেমেন্ট পদ্ধতি নির্বাচন করো</option>
 <option value="bKash">bKash</option>
 <option value="Nagad">Nagad</option>
 </select>
 
 <div id="paymentDetails" class="small"></div>
+
 <input id="trx" placeholder="Transaction ID" required>
-<button class="full" id="submitOrder" type="submit">Submit Order</button>
-// Payment number display
-const paymentSelect = document.getElementById("payment");
-const paymentDetails = document.getElementById("paymentDetails");
 
-paymentSelect.addEventListener("change", () => {
-  if (!paymentSelect.value) {
-    paymentDetails.innerHTML = "";
-    return;
-  }
-
-  paymentDetails.innerHTML = `
-    <p><b>${paymentSelect.value} Personal (Send Money)</b></p>
-    <p>পেমেন্ট নম্বর: <b>01322115627</b></p>
-    <button type="button" id="copyPaymentNumber">নম্বর কপি করুন</button>
-    <p>এই নম্বরে Send Money করে Transaction ID নিচের ঘরে লিখুন।</p>
-  `;
-
-  document.getElementById("copyPaymentNumber").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("01322115627");
-      alert("পেমেন্ট নম্বর কপি হয়েছে!");
-    } catch (error) {
-      alert("নম্বরটি কপি করুন: 01322115627");
-    }
-  });
-});
-<div id="paymentDetails" class="small"></div>
-<input id="trx" placeholder="Transaction ID" required>
 <button class="full" id="submitOrder" type="submit">Submit Order</button>
 
 <p class="small">WhatsApp Support: হোয়াটসঅ্যাপ শীঘ্রই অ্যাড হবে।</p>
 <p class="small">অর্ডার জমা দেওয়ার পর Admin যাচাই করে অর্ডার সম্পন্ন করবে।</p>
+
 </form>
+
 <p id="orderMessage"></p>
 </section>
 
@@ -112,8 +90,8 @@ paymentSelect.addEventListener("change", () => {
 <button id="logoutButton">Logout</button>
 <div id="ordersList"></div>
 </div>
-</section>
 
+</section>
 </div>
 
 <footer>Gaming Talha Garena Shop © 2026</footer>
@@ -127,320 +105,296 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let selectedPackage = "";
 
 const packageCatalog = [
-  {
-    category: "💎 Diamond",
-    items: [
-      ["25 Diamonds", 20],
-      ["50 Diamonds", 35],
-      ["100 Diamonds", 70],
-      ["115 Diamonds", 76],
-      ["240 Diamonds", 152],
-      ["355 Diamonds", 230],
-      ["480 Diamonds", 305],
-      ["505 Diamonds", 325],
-      ["610 Diamonds", 380],
-      ["850 Diamonds", 540],
-      ["1090 Diamonds", 690],
-      ["1240 Diamonds", 780],
-      ["2530 Diamonds", 1550],
-      ["4010 Diamonds", 2450],
-      ["5060 Diamonds", 3120],
-      ["10120 Diamonds", 6255]
-    ]
-  },
-  {
-    category: "📅 Weekly",
-    items: [
-      ["1x Weekly", 155],
-      ["2x Weekly", 310],
-      ["3x Weekly", 460],
-      ["4x Weekly", 620],
-      ["5x Weekly", 770]
-    ]
-  },
-  {
-    category: "🗓️ Monthly",
-    items: [
-      ["1x Monthly", 772],
-      ["2x Monthly", 1520],
-      ["3x Monthly", 2280],
-      ["Weekly + Monthly", 915]
-    ]
-  },
-  {
-    category: "🚀 Level Up",
-    items: [
-      ["Level 6", 35],
-      ["Level 10", 68],
-      ["Level 15", 71],
-      ["Level 20", 72],
-      ["Level 25", 72],
-      ["Level 30", 100],
-      ["Full Level Up", 380]
-    ]
-  }
+{
+category:"💎 Diamond",
+items:[
+["25 Diamonds",20],
+["50 Diamonds",35],
+["100 Diamonds",70],
+["115 Diamonds",76],
+["240 Diamonds",152],
+["355 Diamonds",230],
+["480 Diamonds",305],
+["505 Diamonds",325],
+["610 Diamonds",380],
+["850 Diamonds",540],
+["1090 Diamonds",690],
+["1240 Diamonds",780],
+["2530 Diamonds",1550],
+["4010 Diamonds",2450],
+["5060 Diamonds",3120],
+["10120 Diamonds",6255]
+]
+},
+{
+category:"📅 Weekly",
+items:[
+["1x Weekly",155],
+["2x Weekly",310],
+["3x Weekly",460],
+["4x Weekly",620],
+["5x Weekly",770]
+]
+},
+{
+category:"🗓️ Monthly",
+items:[
+["1x Monthly",772],
+["2x Monthly",1520],
+["3x Monthly",2280],
+["Weekly + Monthly",915]
+]
+},
+{
+category:"🚀 Level Up",
+items:[
+["Level 6",35],
+["Level 10",68],
+["Level 15",71],
+["Level 20",72],
+["Level 25",72],
+["Level 30",100],
+["Full Level Up",380]
+]
+}
 ];
 
-// Package তৈরি
+// Package display
 const packageContainer = document.getElementById("packages");
 
 packageContainer.innerHTML = packageCatalog.map(group =>
-  `<h3 style="grid-column:1/-1">${group.category}</h3>` +
-  group.items.map(item =>
-    `<button type="button" data-package="${item[0]}">${item[0]} — ৳${item[1]}</button>`
-  ).join("")
+`<h3 style="grid-column:1/-1">${group.category}</h3>`+
+group.items.map(item =>
+`<button type="button" data-package="${item[0]}">${item[0]} — ৳${item[1]}</button>`
+).join("")
 ).join("");
 
-// Package নির্বাচন
-packageContainer.addEventListener("click", event => {
-  const button = event.target.closest("button[data-package]");
-  if (!button) return;
+// Package selection
+packageContainer.addEventListener("click",event=>{
+const button=event.target.closest("button[data-package]");
+if(!button)return;
 
-  packageContainer.querySelectorAll("button").forEach(b =>
-    b.classList.remove("selected")
-  );
+packageContainer.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
 
-  button.classList.add("selected");
-  selectedPackage = button.dataset.package;
-  document.getElementById("package").value = selectedPackage;
+button.classList.add("selected");
+selectedPackage=button.dataset.package;
+document.getElementById("package").value=selectedPackage;
 });
 
-// Customer Order Submit
-document.getElementById("orderForm").addEventListener("submit", async event => {
-  event.preventDefault();
+// Payment display
+const paymentSelect=document.getElementById("payment");
+const paymentDetails=document.getElementById("paymentDetails");
 
-  const submitButton = document.getElementById("submitOrder");
-  const message = document.getElementById("orderMessage");
+paymentSelect.addEventListener("change",()=>{
+if(!paymentSelect.value){
+paymentDetails.innerHTML="";
+return;
+}
 
-  if (!selectedPackage) {
-    message.textContent = "একটি Package নির্বাচন করো।";
-    return;
-  }
+paymentDetails.innerHTML=`
+<p><b>${paymentSelect.value} Personal (Send Money)</b></p>
+<p>পেমেন্ট নম্বর: <b>01322115627</b></p>
+<button type="button" id="copyPaymentNumber">নম্বর কপি করুন</button>
+<p>এই নম্বরে Send Money করে Transaction ID লিখুন।</p>
+`;
 
-  submitButton.disabled = true;
-  message.textContent = "অর্ডার জমা হচ্ছে...";
-
-  const order = {
-    game_uid: document.getElementById("uid").value.trim(),
-    package_name: selectedPackage,
-    payment_method: document.getElementById("payment").value,
-    transaction_id: document.getElementById("trx").value.trim(),
-    status: "Pending"
-  };
-
-  try {
-    const { error } = await db.from("orders").insert(order);
-
-    if (error) {
-      message.textContent = "অর্ডার জমা হয়নি: " + error.message;
-    } else {
-      message.textContent = "✅ অর্ডার সফলভাবে জমা হয়েছে!";
-      document.getElementById("orderForm").reset();
-
-      packageContainer.querySelectorAll("button").forEach(b =>
-        b.classList.remove("selected")
-      );
-
-      selectedPackage = "";
-    }
-  } catch (error) {
-    message.textContent = "সমস্যা হয়েছে: " + error.message;
-  } finally {
-    submitButton.disabled = false;
-  }
+document.getElementById("copyPaymentNumber").addEventListener("click",async()=>{
+try{
+await navigator.clipboard.writeText("01322115627");
+alert("পেমেন্ট নম্বর কপি হয়েছে!");
+}catch(error){
+alert("নম্বরটি কপি করুন: 01322115627");
+}
+});
 });
 
-// Admin Check
-async function checkAdmin() {
-  const { data, error } = await db.auth.getSession();
+// Customer order
+document.getElementById("orderForm").addEventListener("submit",async event=>{
+event.preventDefault();
 
-  if (error) {
-    showLogin();
-    return;
-  }
+const submitButton=document.getElementById("submitOrder");
+const message=document.getElementById("orderMessage");
 
-  if (data.session) {
-    showDashboard(data.session.user);
-  } else {
-    showLogin();
-  }
+if(!selectedPackage){
+message.textContent="একটি Package নির্বাচন করো।";
+return;
 }
 
-function showLogin() {
-  document.getElementById("loginBox").classList.remove("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
+submitButton.disabled=true;
+message.textContent="অর্ডার জমা হচ্ছে...";
+
+const order={
+game_uid:document.getElementById("uid").value.trim(),
+package_name:selectedPackage,
+payment_method:paymentSelect.value,
+transaction_id:document.getElementById("trx").value.trim(),
+status:"Pending"
+};
+
+try{
+const {error}=await db.from("orders").insert(order);
+
+if(error){
+message.textContent="অর্ডার জমা হয়নি: "+error.message;
+}else{
+message.textContent="✅ অর্ডার সফলভাবে জমা হয়েছে!";
+document.getElementById("orderForm").reset();
+selectedPackage="";
+packageContainer.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+paymentDetails.innerHTML="";
 }
-
-function showDashboard(user) {
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("adminWelcome").textContent =
-    "Logged in: " + user.email;
-
-  loadOrders();
+}catch(error){
+message.textContent="সমস্যা হয়েছে: "+error.message;
+}finally{
+submitButton.disabled=false;
 }
-
-// Admin Login
-document.getElementById("loginButton").addEventListener("click", async () => {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("loginMessage");
-  const button = document.getElementById("loginButton");
-
-  if (!email || !password) {
-    message.textContent = "Email ও Password দাও।";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "লগইন হচ্ছে...";
-
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      message.textContent = "Login failed: " + error.message;
-    } else {
-      showDashboard(data.user);
-    }
-  } catch (error) {
-    message.textContent = "সমস্যা হয়েছে: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
 });
 
-// Admin Orders Load
-async function loadOrders() {
-  const list = document.getElementById("ordersList");
-  list.textContent = "অর্ডার লোড হচ্ছে...";
-
-  const { data, error } = await db
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    list.textContent = "অর্ডার লোড হয়নি: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    list.textContent = "এখনো কোনো অর্ডার আসেনি।";
-    return;
-  }
-
-  list.innerHTML = "";
-
-  data.forEach(order => {
-    const item = document.createElement("div");
-    item.className = "order";
-
-    const details = document.createElement("div");
-    details.innerHTML = `
-      <p><b>UID:</b> ${safe(order.game_uid)}</p>
-      <p><b>Package:</b> ${safe(order.package_name)}</p>
-      <p><b>Payment:</b> ${safe(order.payment_method)}</p>
-      <p><b>Transaction ID:</b> ${safe(order.transaction_id)}</p>
-      <p class="status">Status: ${safe(order.status)}</p>
-    `;
-
-    const status = document.createElement("select");
-
-    ["Pending", "Processing", "Completed", "Cancelled"].forEach(value => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-
-      if (order.status === value) {
-        option.selected = true;
-      }
-
-      status.appendChild(option);
-    });
-
-    const update = document.createElement("button");
-    update.textContent = "Update Status";
-
-    update.onclick = async () => {
-      update.disabled = true;
-
-      const { error } = await db
-        .from("orders")
-        .update({ status: status.value })
-        .eq("id", order.id);
-
-      update.disabled = false;
-
-      if (error) {
-        alert("Update failed: " + error.message);
-      } else {
-        alert("Status সফলভাবে Update হয়েছে!");
-        loadOrders();
-      }
-    };
-
-    item.appendChild(details);
-    item.appendChild(status);
-    item.appendChild(update);
-    list.appendChild(item);
-  });
+// Admin login visibility
+function showLogin(){
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("dashboard").classList.add("hidden");
 }
 
-// নিরাপদে তথ্য দেখানো
-function safe(value) {
-  const div = document.createElement("div");
-  div.textContent = value ?? "";
-  return div.innerHTML;
+function showDashboard(user){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("adminWelcome").textContent="Logged in: "+user.email;
+loadOrders();
 }
 
-// Refresh Orders
-document.getElementById("refreshButton").addEventListener("click", loadOrders);
+// Admin login
+document.getElementById("loginButton").addEventListener("click",async()=>{
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+const message=document.getElementById("loginMessage");
+const button=document.getElementById("loginButton");
+
+if(!email||!password){
+message.textContent="Email ও Password দাও।";
+return;
+}
+
+button.disabled=true;
+message.textContent="লগইন হচ্ছে...";
+
+try{
+const {data,error}=await db.auth.signInWithPassword({email,password});
+
+if(error){
+message.textContent="Login failed: "+error.message;
+}else{
+showDashboard(data.user);
+}
+}catch(error){
+message.textContent="সমস্যা হয়েছে: "+error.message;
+}finally{
+button.disabled=false;
+}
+});
+
+// Load orders
+async function loadOrders(){
+const list=document.getElementById("ordersList");
+list.textContent="অর্ডার লোড হচ্ছে...";
+
+const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+
+if(error){
+list.textContent="অর্ডার লোড হয়নি: "+error.message;
+return;
+}
+
+if(!data||data.length===0){
+list.textContent="এখনো কোনো অর্ডার আসেনি।";
+return;
+}
+
+list.innerHTML="";
+
+data.forEach(order=>{
+const item=document.createElement("div");
+item.className="order";
+
+const details=document.createElement("div");
+
+function addDetail(label,value){
+const p=document.createElement("p");
+p.textContent=label+": "+(value??"");
+details.appendChild(p);
+}
+
+addDetail("UID",order.game_uid);
+addDetail("Package",order.package_name);
+addDetail("Payment",order.payment_method);
+addDetail("Transaction ID",order.transaction_id);
+addDetail("Status",order.status);
+
+const status=document.createElement("select");
+
+["Pending","Processing","Completed","Cancelled"].forEach(value=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=value;
+option.selected=order.status===value;
+status.appendChild(option);
+});
+
+const update=document.createElement("button");
+update.textContent="Update Status";
+
+update.onclick=async()=>{
+update.disabled=true;
+
+const {error}=await db.from("orders").update({status:status.value}).eq("id",order.id);
+
+update.disabled=false;
+
+if(error){
+alert("Update failed: "+error.message);
+}else{
+alert("Status সফলভাবে Update হয়েছে!");
+loadOrders();
+}
+};
+
+item.appendChild(details);
+item.appendChild(status);
+item.appendChild(update);
+list.appendChild(item);
+});
+}
+
+// Refresh
+document.getElementById("refreshButton").addEventListener("click",loadOrders);
 
 // Logout
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  await db.auth.signOut();
-  showLogin();
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+await db.auth.signOut();
+showLogin();
 });
 
-// Authentication State
-db.auth.onAuthStateChange((_event, session) => {
-  if (session) {
-    showDashboard(session.user);
-  } else {
-    showLogin();
-  }
+// Authentication
+db.auth.onAuthStateChange((_event,session)=>{
+if(session){
+showDashboard(session.user);
+}else{
+showLogin();
+}
 });
 
+// Initial session
 checkAdmin();
-const paymentSelect = document.getElementById("payment");
-const paymentDetails = document.getElementById("paymentDetails");
 
-paymentSelect.addEventListener("change", () => {
-  if (!paymentSelect.value) {
-    paymentDetails.innerHTML = "";
-    return;
-  }
+async function checkAdmin(){
+const {data,error}=await db.auth.getSession();
 
-  paymentDetails.innerHTML = `
-    <p><b>${paymentSelect.value} Personal (Send Money)</b></p>
-    <p>পেমেন্ট নম্বর: <b>01322115627</b></p>
-    <button type="button" id="copyPaymentNumber">নম্বর কপি করুন</button>
-    <p>এই নম্বরে Send Money করে Transaction ID লিখুন।</p>
-  `;
-
-  document.getElementById("copyPaymentNumber").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("01322115627");
-      alert("পেমেন্ট নম্বর কপি হয়েছে!");
-    } catch (error) {
-      alert("নম্বরটি কপি করুন: 01322115627");
-    }
-  });
-});
+if(error||!data.session){
+showLogin();
+}else{
+showDashboard(data.session.user);
+}
+}
 </script>
 </body>
 </html>
